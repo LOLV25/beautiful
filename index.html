@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Para Ti ✨</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top, #ffe6f0, #fff);
+            font-family: 'Great Vibes', cursive;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-container {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 1000px;
+            width: 95%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #b30059;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 1.1em;
+            background-color: #ff66a3;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            margin: 10px auto;
+            transition: transform 0.3s;
+            display: block;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        /* 💌 GRID RESPONSIVE */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 25px;
+            justify-items: center;
+        }
+
+        .flip-card {
+            width: 130px;
+            height: 180px;
+            perspective: 1000px;
+            cursor: pointer;
+            animation: glowPulse 2s infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            0% {
+                box-shadow: 0 0 10px #ff99cc;
+            }
+            100% {
+                box-shadow: 0 0 20px #ff66a3;
+            }
+        }
+
+        .flip-card-inner {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, #fff0f5, #ffe6f0);
+            color: #b30059;
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, #ff99cc, #ff66a3);
+            color: white;
+            transform: rotateY(180deg);
+            font-size: 1.05em;
+        }
+
+        /* 📱 TABLET */
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 📱 MÓVIL */
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🎵 Audio -->
+    <audio id="musica" src="audio/bob_dylan.mp3" loop></audio>
+
+    <div class="card-container">
+        <h1>Para mi niña bonita ☺️🌷</h1>
+
+        <button id="btnMusica">Primero aquí nena 🎶</button>
+        <button onclick="mostrarCartas()">Y después giras las cartitas 😅</button>
+
+        <div class="cards" id="cartas"></div>
+    </div>
+
+    <script>
+        const frases = [
+            "A veces no digo todo lo que siento, pero contigo todo es sincero 🤍",
+            "Tu forma de ser tiene algo que calma y alegra al mismo tiempo 🌷",
+            "Desde que te conocí en 2017, todo empezó a sentirse distinto ✨",
+            "Me gusta cómo sonríes, incluso cuando no te das cuenta 😊",
+            "Eres de esas personas que hacen falta sin hacer ruido 💫",
+            "Ojalá siempre recuerdes lo valiosa que eres 🌸",
+            "Hay miradas que se quedan, y la tuya es una de ellas 💖",
+            "Gracias por ser tú, tal cual, sin cambiar nada 🤍",
+            "Tu presencia tiene algo que se siente como hogar 🌙",
+            "Si supieras lo especial que eres para mí… 💌",
+            "Solo quería regalarte un poquito de cariño en estas cartitas 🌷",
+            "Te quiero mucho mi reina 💕🥰😘"
+        ];
+
+        function mostrarCartas() {
+            const contenedor = document.getElementById("cartas");
+            contenedor.innerHTML = "";
+
+            frases.forEach((texto, i) => {
+                const carta = document.createElement("div");
+                carta.className = "flip-card";
+
+                carta.innerHTML = `
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">💌 Carta ${i + 1}</div>
+                        <div class="flip-card-back">${texto}</div>
+                    </div>
+                `;
+
+                carta.onclick = () => carta.classList.toggle("flipped");
+                contenedor.appendChild(carta);
+            });
+        }
+
+        const btn = document.getElementById("btnMusica");
+        const audio = document.getElementById("musica");
+        let isPlaying = false;
+
+        btn.addEventListener("click", () => {
+            if (!isPlaying) {
+                audio.play();
+                btn.textContent = "Pausar música ⏸️";
+                isPlaying = true;
+            } else {
+                audio.pause();
+                btn.textContent = "Escuchar música 🎶";
+                isPlaying = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
